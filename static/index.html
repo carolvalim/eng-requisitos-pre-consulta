@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pré-Consulta | VEM Clínicas</title>
+    <meta name="description" content="Formulário inteligente para organizar suas informações clínicas antes do atendimento médico.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Fonte: system-ui local (Offline First) -->
+</head>
+<body>
+
+    <!-- Skip Link para Acessibilidade -->
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header__container">
+            <div class="header__brand">
+                <svg class="header__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                </svg>
+                <div>
+                    <h1 class="header__title">VEM Clínicas</h1>
+                    <p class="header__subtitle">Atendimento Inteligente</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content" class="main">
+        
+        <!-- Formulário de Pré-Consulta -->
+        <section id="section-form" class="section-form glass-card">
+            <header class="card-header">
+                <h2>Sua Pré-Consulta</h2>
+                <p class="card-description">Por favor, preencha as informações abaixo para otimizar o seu atendimento com o médico.</p>
+                <p class="required-note"><span class="required">*</span> Campos obrigatórios</p>
+            </header>
+
+            <form id="pre-consulta-form" novalidate>
+                
+                <!-- Dados Pessoais -->
+                <fieldset class="fieldset">
+                    <legend class="legend">Dados Pessoais</legend>
+                    
+                    <div class="field">
+                        <label class="label" for="paciente_nome">Nome Completo <span class="required" aria-hidden="true">*</span></label>
+                        <input type="text" id="paciente_nome" name="paciente_nome" class="input" required aria-required="true" autocomplete="name">
+                        <span class="field-error" id="error-paciente_nome" aria-live="polite"></span>
+                    </div>
+
+                    <div class="field">
+                        <label class="label" for="paciente_data_nascimento">Data de Nascimento <span class="required" aria-hidden="true">*</span></label>
+                        <input type="date" id="paciente_data_nascimento" name="paciente_data_nascimento" class="input" required aria-required="true" autocomplete="bday">
+                        <span class="field-error" id="error-paciente_data_nascimento" aria-live="polite"></span>
+                    </div>
+
+                    <div class="field">
+                        <label class="label" for="paciente_telefone">Telefone (WhatsApp) <span class="required" aria-hidden="true">*</span></label>
+                        <input type="tel" id="paciente_telefone" name="paciente_telefone" class="input" required aria-required="true" autocomplete="tel" placeholder="(00) 00000-0000">
+                        <span class="field-error" id="error-paciente_telefone" aria-live="polite"></span>
+                    </div>
+
+                    <div class="field">
+                        <label class="label" for="paciente_email">E-mail <span class="required" aria-hidden="true">*</span></label>
+                        <input type="email" id="paciente_email" name="paciente_email" class="input" required aria-required="true" autocomplete="email" placeholder="seu@email.com">
+                        <span class="field-error" id="error-paciente_email" aria-live="polite"></span>
+                    </div>
+                </fieldset>
+
+                <!-- Informações Clínicas -->
+                <fieldset class="fieldset">
+                    <legend class="legend">Informações Clínicas</legend>
+                    
+                    <div class="field">
+                        <label class="label" for="sintomas_principais">Sintomas Principais <span class="required" aria-hidden="true">*</span></label>
+                        <textarea id="sintomas_principais" name="sintomas_principais" class="input textarea" required aria-required="true" placeholder="Descreva brevemente o que está sentindo..."></textarea>
+                        <span class="field-error" id="error-sintomas_principais" aria-live="polite"></span>
+                    </div>
+
+                    <div class="field">
+                        <label class="label" for="historico_medico">Histórico Médico Relevante</label>
+                        <textarea id="historico_medico" name="historico_medico" class="input textarea" placeholder="Cirurgias anteriores, doenças crônicas (ex: diabetes, hipertensão)..."></textarea>
+                    </div>
+
+                    <div class="field">
+                        <label class="label" for="medicamentos_em_uso">Medicamentos em Uso</label>
+                        <textarea id="medicamentos_em_uso" name="medicamentos_em_uso" class="input textarea" placeholder="Liste os medicamentos que utiliza atualmente..."></textarea>
+                    </div>
+
+                    <div class="field">
+                        <label class="label" for="alergias">Alergias</label>
+                        <input type="text" id="alergias" name="alergias" class="input" placeholder="Possui alguma alergia a medicamentos ou alimentos?">
+                    </div>
+                </fieldset>
+
+                <!-- Consentimento LGPD -->
+                <div class="consent-wrapper">
+                    <label class="consent-label" for="lgpd_consent">
+                        <input type="checkbox" id="lgpd_consent" name="lgpd_consent" class="consent-checkbox" required aria-required="true">
+                        <div class="consent-checkmark" aria-hidden="true"></div>
+                        <span class="consent-text">
+                            Autorizo a coleta e tratamento dos meus dados de saúde exclusivamente para fins de organização do atendimento médico, conforme as diretrizes da LGPD (Lei nº 13.709/2018).
+                        </span>
+                    </label>
+                    <span class="field-error" id="error-lgpd_consent" aria-live="polite"></span>
+                </div>
+
+                <!-- Ações -->
+                <button type="submit" id="btn-submit" class="btn-submit">
+                    <span class="btn-text">Enviar Pré-Consulta</span>
+                    <div class="btn-loading" aria-hidden="true">
+                        <svg class="spinner" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="2" x2="12" y2="6"></line>
+                            <line x1="12" y1="18" x2="12" y2="22"></line>
+                            <line x1="4.93" y1="4.93" x2="7.76" y2="7.76"></line>
+                            <line x1="16.24" y1="16.24" x2="19.07" y2="19.07"></line>
+                            <line x1="2" y1="12" x2="6" y2="12"></line>
+                            <line x1="18" y1="12" x2="22" y2="12"></line>
+                            <line x1="4.93" y1="19.07" x2="7.76" y2="16.24"></line>
+                            <line x1="16.24" y1="7.76" x2="19.07" y2="4.93"></line>
+                        </svg>
+                        Processando...
+                    </div>
+                </button>
+            </form>
+        </section>
+
+        <!-- Tela de Confirmação (Sucesso) -->
+        <section id="section-confirm" class="section-confirm glass-card confirm-card hidden" aria-hidden="true">
+            <svg class="confirm-icon" viewBox="0 0 52 52" aria-hidden="true">
+                <circle class="confirm-circle" cx="26" cy="26" r="25" fill="none" stroke-width="2" />
+                <path class="confirm-check" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 27l7 7 16-16" />
+            </svg>
+            <h2 class="confirm-title" tabindex="-1" id="confirm-focus">Tudo certo!</h2>
+            <p class="confirm-message">Suas informações foram enviadas para a equipe médica.</p>
+            <p class="confirm-detail">Isso ajudará o Dr(a) a focar diretamente no seu cuidado durante a consulta presencial.</p>
+            <button type="button" id="btn-new-form" class="btn-new">Voltar ao Início</button>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; <span id="current-year"></span> VEM Clínicas. Todos os direitos reservados.</p>
+        <p class="footer-lgpd">Plataforma em conformidade com a LGPD e padrões de Acessibilidade (WCAG AA).</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

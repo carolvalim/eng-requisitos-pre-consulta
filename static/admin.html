@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo | VEM Clínicas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header__container" style="max-width: 900px; display: flex; justify-content: space-between; align-items: center;">
+            <div class="header__brand">
+                <svg class="header__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+                <div>
+                    <h1 class="header__title">Admin VEM</h1>
+                    <p class="header__subtitle">Painel de Gestão Clínica</p>
+                </div>
+            </div>
+            <button id="btn-logout" class="btn-new hidden" style="min-height: 36px; padding: 0.4rem 1rem;">Sair</button>
+        </div>
+    </header>
+
+    <main class="main" style="max-width: 900px;">
+        
+        <!-- Modal de Login Administrativo -->
+        <section id="section-login" class="glass-card" style="max-width: 400px; margin: 2rem auto;">
+            <header class="card-header">
+                <h2>Acesso Restrito</h2>
+                <p class="card-description">Insira a chave de segurança para acessar as informações clínicas.</p>
+            </header>
+            
+            <form id="login-form">
+                <div class="field">
+                    <label class="label" for="admin_token">Token Administrativo</label>
+                    <input type="password" id="admin_token" class="input" required placeholder="Sua chave de acesso...">
+                </div>
+                <button type="submit" class="btn-submit">Acessar Painel</button>
+            </form>
+        </section>
+
+        <!-- Painel de Dados -->
+        <section id="section-dashboard" class="hidden">
+            <!-- Estatísticas -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+                <div class="glass-card" style="padding: 1.25rem; text-align: center;">
+                    <p style="font-size: 0.85rem; color: var(--text-secondary); text-transform: uppercase; font-weight: 600;">Total de Registros</p>
+                    <h3 id="stat-total" style="font-size: 2.5rem; color: var(--accent); margin-top: 0.5rem;">0</h3>
+                </div>
+            </div>
+
+            <!-- Tabela -->
+            <div class="glass-card" style="padding: 1.5rem; overflow-x: auto;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h2 style="font-size: 1.25rem;">Pré-Consultas Recentes</h2>
+                    <div style="display: flex; gap: 0.75rem;">
+                        <button id="btn-refresh" class="btn-new" style="min-height: 36px; padding: 0.4rem 1rem;">Atualizar</button>
+                        <button id="btn-export" class="btn-submit" style="min-height: 36px; padding: 0.4rem 1rem; width: auto;">Exportar CSV</button>
+                    </div>
+                </div>
+
+                <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
+                    <thead>
+                        <tr style="border-bottom: 1px solid var(--glass-border); color: var(--text-secondary);">
+                            <th style="padding: 0.75rem;">ID</th>
+                            <th style="padding: 0.75rem;">Paciente</th>
+                            <th style="padding: 0.75rem;">Sintomas</th>
+                            <th style="padding: 0.75rem;">Resumo Clínico</th>
+                            <th style="padding: 0.75rem;">Status</th>
+                            <th style="padding: 0.75rem;">Data</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                        <!-- Renderizado via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+    <script src="admin.js"></script>
+</body>
+</html>
